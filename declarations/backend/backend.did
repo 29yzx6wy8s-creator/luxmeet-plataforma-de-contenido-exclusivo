@@ -1,0 +1,108 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   banner: text;
+   bio: text;
+   name: text;
+   pricing: nat;
+   profilePicture: text;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type SignalMessage = 
+ record {
+   message: text;
+   receiver: principal;
+   sender: principal;
+ };
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type FileReference = 
+ record {
+   hash: text;
+   path: text;
+ };
+type Content = 
+ record {
+   category: text;
+   creator: principal;
+   description: text;
+   id: text;
+   isPremium: bool;
+   likes: nat;
+   mediaPath: text;
+   title: text;
+ };
+service : {
+  addContent: (content: Content) -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  clearSignals: () -> ();
+  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
+   cancelUrl: text) -> (text);
+  deleteContent: (contentId: text) -> ();
+  dropFileReference: (path: text) -> ();
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getContents: () -> (vec Content) query;
+  getFileReference: (path: text) -> (FileReference) query;
+  getRoomParticipants: (roomId: text) -> (vec principal) query;
+  getSignals: () -> (vec SignalMessage) query;
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  initializeAccessControl: () -> ();
+  isCallerAdmin: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  joinRoom: (roomId: text) -> ();
+  leaveRoom: (roomId: text) -> ();
+  listFileReferences: () -> (vec FileReference) query;
+  registerFileReference: (path: text, hash: text) -> ();
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  sendSignalToRoom: (roomId: text, message: text) -> ();
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateContent: (content: Content) -> ();
+}

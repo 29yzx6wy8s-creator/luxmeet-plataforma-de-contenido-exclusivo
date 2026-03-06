@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.5rem;
+        --background: 0.98 0.01 60;
+        --foreground: 0.20 0.02 240;
+        --card: 1 0 0;
+        --card-foreground: 0.20 0.02 240;
+        --popover: 1 0 0;
+        --popover-foreground: 0.20 0.02 240;
+        --primary: 0.60 0.18 220;
+        --primary-foreground: 0.98 0.01 60;
+        --secondary: 0.92 0.02 60;
+        --secondary-foreground: 0.20 0.02 240;
+        --muted: 0.94 0.01 60;
+        --muted-foreground: 0.55 0.02 240;
+        --accent: 0.65 0.20 45;
+        --accent-foreground: 0.98 0.01 60;
+        --destructive: 0.55 0.20 25;
+        --destructive-foreground: 0.98 0.01 60;
+        --border: 0.88 0.01 240;
+        --input: 0.88 0.01 240;
+        --ring: 0.60 0.18 220;
+        --chart-1: 0.60 0.18 220;
+        --chart-2: 0.65 0.20 45;
+        --chart-3: 0.55 0.20 300;
+        --chart-4: 0.70 0.16 50;
+        --chart-5: 0.55 0.12 200;
+        --sidebar: 0.98 0.01 60;
+        --sidebar-foreground: 0.20 0.02 240;
+        --sidebar-primary: 0.60 0.18 220;
+        --sidebar-primary-foreground: 0.98 0.01 60;
+        --sidebar-accent: 0.92 0.02 60;
+        --sidebar-accent-foreground: 0.20 0.02 240;
+        --sidebar-border: 0.88 0.01 240;
+        --sidebar-ring: 0.60 0.18 220;
+        
+        /* Infinity gradient colors */
+        --infinity-purple: 0.55 0.20 300;
+        --infinity-blue: 0.60 0.18 220;
+        --infinity-orange: 0.65 0.20 45;
+    }
+
+    .dark {
+        --background: 0.08 0.00 0;
+        --foreground: 0.95 0.00 0;
+        --card: 0.12 0.00 0;
+        --card-foreground: 0.95 0.00 0;
+        --popover: 0.10 0.00 0;
+        --popover-foreground: 0.95 0.00 0;
+        --primary: 0.60 0.18 220;
+        --primary-foreground: 0.08 0.00 0;
+        --secondary: 0.18 0.00 0;
+        --secondary-foreground: 0.95 0.00 0;
+        --muted: 0.20 0.00 0;
+        --muted-foreground: 0.60 0.00 0;
+        --accent: 0.65 0.20 45;
+        --accent-foreground: 0.08 0.00 0;
+        --destructive: 0.55 0.20 25;
+        --destructive-foreground: 0.95 0.00 0;
+        --border: 0.22 0.00 0;
+        --input: 0.22 0.00 0;
+        --ring: 0.60 0.18 220;
+        --chart-1: 0.60 0.18 220;
+        --chart-2: 0.65 0.20 45;
+        --chart-3: 0.55 0.20 300;
+        --chart-4: 0.70 0.16 50;
+        --chart-5: 0.60 0.14 150;
+        --sidebar: 0.10 0.00 0;
+        --sidebar-foreground: 0.95 0.00 0;
+        --sidebar-primary: 0.60 0.18 220;
+        --sidebar-primary-foreground: 0.08 0.00 0;
+        --sidebar-accent: 0.18 0.00 0;
+        --sidebar-accent-foreground: 0.95 0.00 0;
+        --sidebar-border: 0.22 0.00 0;
+        --sidebar-ring: 0.60 0.18 220;
+        
+        /* Infinity gradient colors - enhanced for dark mode */
+        --infinity-purple: 0.55 0.20 300;
+        --infinity-blue: 0.60 0.18 220;
+        --infinity-orange: 0.65 0.20 45;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+    
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .animate-fade-in {
+        animation: fade-in 0.3s ease-out;
+    }
+    
+    .shadow-infinity {
+        box-shadow: 0 0 20px oklch(var(--infinity-blue) / 0.3),
+                    0 0 40px oklch(var(--infinity-purple) / 0.2),
+                    0 0 60px oklch(var(--infinity-orange) / 0.1);
+    }
+    
+    .glass-effect {
+        background: oklch(var(--background) / 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+}
